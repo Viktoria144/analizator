@@ -1,0 +1,250 @@
+LEXICAL ANALYSIS RESULTS:
+
+KEYWORD: procedure
+ID: TestProcedure
+SEPARATOR: ;
+KEYWORD: var
+ID: x
+SEPARATOR: ,
+ID: y
+SEPARATOR: ,
+ID: z
+SEPARATOR: :
+KEYWORD: integer
+SEPARATOR: ;
+ID: a
+SEPARATOR: :
+KEYWORD: integer
+SEPARATOR: ;
+KEYWORD: begin
+ID: x
+OPERATOR: :=
+CONST: 10
+SEPARATOR: ;
+ID: a
+OPERATOR: :=
+CONST: 10
+SEPARATOR: ;
+ID: y
+OPERATOR: :=
+ID: x
+OPERATOR: +
+CONST: 5
+SEPARATOR: ;
+ID: z
+OPERATOR: :=
+CONST: 3
+OPERATOR: -
+SEPARATOR: (
+ID: x
+OPERATOR: +
+ID: y
+SEPARATOR: )
+SEPARATOR: ;
+KEYWORD: repeat
+ID: x
+OPERATOR: :=
+ID: x
+OPERATOR: -
+CONST: 1
+SEPARATOR: ;
+ID: y
+OPERATOR: :=
+ID: y
+OPERATOR: -
+ID: z
+SEPARATOR: ;
+KEYWORD: until
+ID: x
+OPERATOR: <>
+CONST: 10
+SEPARATOR: ;
+KEYWORD: end
+SEPARATOR: ;
+
+HASH TABLE:
+Type | Lexeme | Index
+KEYWORD | procedure | 0
+ID | TestProcedure | 1
+SEPARATOR | ; | 2
+KEYWORD | var | 3
+ID | x | 4
+SEPARATOR | , | 5
+ID | y | 6
+ID | z | 7
+SEPARATOR | : | 8
+KEYWORD | integer | 9
+ID | a | 10
+KEYWORD | begin | 11
+OPERATOR | := | 12
+CONST | 10 | 13
+OPERATOR | + | 14
+CONST | 5 | 15
+CONST | 3 | 16
+OPERATOR | - | 17
+SEPARATOR | ( | 18
+SEPARATOR | ) | 19
+KEYWORD | repeat | 20
+CONST | 1 | 21
+KEYWORD | until | 22
+OPERATOR | <> | 23
+KEYWORD | end | 24
+
+
+SYNTAX ANALYSIS RESULTS:
+
+Syntax analysis completed successfully!
+
+PARSE TREE:
+Program
+  ProgramHeader
+    procedure (procedure) [line: 1]
+    ProgramName
+      Id (TestProcedure) [line: 1]
+    ; (;) [line: 1]
+  Declarations
+    var (var) [line: 2]
+    DeclarationList
+      SingleDeclaration
+        VariableList
+          Id (x) [line: 3]
+          , (,) [line: 3]
+          VariableList
+            Id (y) [line: 3]
+            , (,) [line: 3]
+            VariableList
+              Id (z) [line: 3]
+        : (:) [line: 3]
+        DataType
+          integer (integer) [line: 3]
+        ; (;) [line: 3]
+      DeclarationList
+        SingleDeclaration
+          VariableList
+            Id (a) [line: 4]
+          : (:) [line: 4]
+          DataType
+            integer (integer) [line: 4]
+          ; (;) [line: 4]
+        DeclarationList
+  StatementBlock
+    begin (begin) [line: 5]
+    StatementSequence
+      SingleStatement
+        Id (x) [line: 6]
+        := (:=) [line: 6]
+        Expression
+          SimpleExpression
+            Const (10) [line: 6]
+        ; (;) [line: 6]
+      StatementSequence
+        SingleStatement
+          Id (a) [line: 7]
+          := (:=) [line: 7]
+          Expression
+            SimpleExpression
+              Const (10) [line: 7]
+          ; (;) [line: 7]
+        StatementSequence
+          SingleStatement
+            Id (y) [line: 8]
+            := (:=) [line: 8]
+            Expression
+              SimpleExpression
+                Id (x) [line: 8]
+              + (+) [line: 8]
+              Expression
+                SimpleExpression
+                  Const (5) [line: 8]
+            ; (;) [line: 8]
+          StatementSequence
+            SingleStatement
+              Id (z) [line: 9]
+              := (:=) [line: 9]
+              Expression
+                SimpleExpression
+                  Const (3) [line: 9]
+                - (-) [line: 9]
+                Expression
+                  SimpleExpression
+                    ( (() [line: 9]
+                    Expression
+                      SimpleExpression
+                        Id (x) [line: 9]
+                      + (+) [line: 9]
+                      Expression
+                        SimpleExpression
+                          Id (y) [line: 9]
+                    ) ()) [line: 9]
+              ; (;) [line: 9]
+            StatementSequence
+              SingleStatement
+                repeat (repeat) [line: 10]
+                StatementSequence
+                  SingleStatement
+                    Id (x) [line: 11]
+                    := (:=) [line: 11]
+                    Expression
+                      SimpleExpression
+                        Id (x) [line: 11]
+                      - (-) [line: 11]
+                      Expression
+                        SimpleExpression
+                          Const (1) [line: 11]
+                    ; (;) [line: 11]
+                  StatementSequence
+                    SingleStatement
+                      Id (y) [line: 12]
+                      := (:=) [line: 12]
+                      Expression
+                        SimpleExpression
+                          Id (y) [line: 12]
+                        - (-) [line: 12]
+                        Expression
+                          SimpleExpression
+                            Id (z) [line: 12]
+                      ; (;) [line: 12]
+                    StatementSequence
+                until (until) [line: 13]
+                Condition
+                  Expression
+                    SimpleExpression
+                      Id (x) [line: 13]
+                  ComparisonOperator
+                    <> (<>) [line: 13]
+                  Expression
+                    SimpleExpression
+                      Const (10) [line: 13]
+                ; (;) [line: 13]
+              StatementSequence
+    end (end) [line: 14]
+    ; (;) [line: 14]
+
+
+SEMANTIC ANALYSIS RESULTS:
+
+Semantic analysis completed successfully!
+
+SYMBOL TABLE:
+Name | Type | Line | pos | Initialized
+x | integer | 3 | 3 | yes
+y | integer | 3 | 6 | yes
+z | integer | 3 | 9 | yes
+a | integer | 4 | 3 | yes
+
+
+POSTFIX NOTATION:
+x integer
+y integer
+z integer
+a integer
+10 x :=
+10 a :=
+x 5 + y :=
+3 x y + - z :=
+m1 DEFL
+x 1 - x :=
+y z - y :=
+x 10 <> m2 BF
+m1 BRL
+m2 DEFL

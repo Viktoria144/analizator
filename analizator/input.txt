@@ -1,0 +1,14 @@
+procedure TestProcedure;
+var
+  x, y, z: integer;
+  a: integer;
+begin
+  x := 10;
+  a := 10;
+  y := x + 5;
+  z := 3 - (x + y);
+  repeat
+    x := x - 1;
+    y := y - z;
+  until x <> 10;
+end;
